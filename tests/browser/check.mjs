@@ -37,15 +37,19 @@ const chromePath = findChrome();
 if (!chromePath) { console.log('Chrome not found: skipping browser check (set CHROME=...)'); process.exit(0); }
 const profile = join(work, 'profile');
 const chrome = spawn(chromePath, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
-  '--no-first-run', '--no-default-browser-check', '--disable-gpu', '--window-size=1400,900', 'about:blank'],
-  { stdio: 'ignore' });
+  '--no-first-run', '--no-default-browser-check', '--disable-gpu', '--window-size=1400,900',
+  // CI machines are throwaway and some block Chrome's sandbox; never needed on a normal machine.
+  ...(process.env.CI ? ['--no-sandbox'] : []), 'about:blank'],
+  { stdio: ['ignore', 'ignore', 'pipe'] });
+let chromeErr = '';
+chrome.stderr.on('data', d => { chromeErr = (chromeErr + d).slice(-4000); });
 
 let port;
-for (let i = 0; i < 100 && !port; i++) {
+for (let i = 0; i < 300 && !port; i++) { // up to 30 s: a cold start on CI can be slow
   await sleep(100);
   try { port = readFileSync(join(profile, 'DevToolsActivePort'), 'utf8').split('\n')[0]; } catch {}
 }
-if (!port) { console.error('Chrome did not start'); chrome.kill(); process.exit(1); }
+if (!port) { console.error('Chrome did not start within 30 s. Its output:\n' + chromeErr); chrome.kill(); process.exit(1); }
 const targets = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
 const ws = new WebSocket(targets.find(t => t.type === 'page').webSocketDebuggerUrl);
 await new Promise(r => ws.addEventListener('open', r, { once: true }));
