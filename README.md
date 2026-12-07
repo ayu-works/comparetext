@@ -4,7 +4,7 @@
 
 comparetext shows two versions of a document side by side and marks every change, down to the word. Use it with Claude Code so the agent shows you its edit and waits for your yes, or run it by hand on any two files. It runs offline. Nothing is uploaded.
 
-![comparetext: two versions of a sample contract side by side, with changes marked, notes and priorities](docs/demo.gif)
+![comparetext: two versions of a sample contract side by side, with changes marked, notes and priorities](https://raw.githubusercontent.com/ayu-works/comparetext/main/docs/demo.gif)
 
 ## Install
 
@@ -82,8 +82,8 @@ The page compares the documents line by line (Myers diff), then pairs up lines t
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Bug reports with two small made-up files that show the problem are the most helpful.
+See [CONTRIBUTING.md](https://github.com/ayu-works/comparetext/blob/main/CONTRIBUTING.md). Bug reports with two small made-up files that show the problem are the most helpful.
 
 ## Licence
 
-Apache-2.0. See [LICENSE](LICENSE). Bundled libraries and their licences are listed in [NOTICE](NOTICE).
+Apache-2.0. See [LICENSE](https://github.com/ayu-works/comparetext/blob/main/LICENSE). Bundled libraries and their licences are listed in [NOTICE](https://github.com/ayu-works/comparetext/blob/main/NOTICE).
