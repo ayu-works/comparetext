@@ -97,7 +97,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px}
   <p class="lede">comparetext puts the old and new version of a document side by side and marks every changed word. You approve the edit or send notes back before anything is saved. It works with Claude Code and Codex and runs on your computer.</p>
   <div class="cta top-cta">
    <button class="go" type="button" aria-controls="get" aria-expanded="false">Set it up with your agent</button>
-   <span class="small">Free and open source (Apache-2.0). Nothing is uploaded.</span>
+   <span class="small">Free and open source, Apache-2.0 licence.</span>
   </div>
   <div class="demo">
    <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>This is the real app with a made-up contract. Use j and k to move between changes, or drop in your own files.</span><a href="app/#example">Full screen</a></div>
@@ -118,15 +118,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px}
 
  <section class="get" id="get" aria-labelledby="t2" hidden>
   <div class="wrap">
-   <h2 id="t2" tabindex="-1">Set it up: one line in your terminal</h2>
-   <p>Pick your agent, copy one line into your terminal, and restart the agent. From then on, it shows you a comparison and waits before it changes a document.</p>
+   <h2 id="t2" tabindex="-1">Set it up in your terminal</h2>
+   <p>Pick your agent below and paste its command into your terminal. After you restart the agent, it shows you a comparison and waits for your answer before it changes a document.</p>
    <div role="tablist" aria-label="Choose your agent">
     <button role="tab" id="tab-claude" aria-controls="p-claude" aria-selected="true">Claude Code</button>
     <button role="tab" id="tab-codex" aria-controls="p-codex" aria-selected="false" tabindex="-1">Codex</button>
     <button role="tab" id="tab-hand" aria-controls="p-hand" aria-selected="false" tabindex="-1">By hand</button>
    </div>
    <div id="panels"></div>
-   <p class="note">Needs Python 3.10 or newer and <a href="https://docs.astral.sh/uv/">uv</a>. No uv? Use <code>pipx install comparetext</code> in place of <code>uv tool install comparetext</code>. On Windows, paste the prompt into your agent instead.</p>
+   <p class="note">comparetext needs Python 3.10 or newer. The commands install it with <a href="https://docs.astral.sh/uv/">uv</a>; if you use pipx, replace <code>uv tool install comparetext</code> with <code>pipx install comparetext</code>. On Windows, paste the prompt into your agent instead of using the terminal command.</p>
   </div>
  </section>
 </main>
@@ -135,7 +135,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px}
  <span>comparetext 0.1.0</span>
  <a href="https://github.com/ayu-works/comparetext#readme">Docs</a>
  <a href="https://github.com/ayu-works/comparetext/issues">Report a problem</a>
- <span>The app runs entirely in your browser. This site loads nothing from other servers.</span>
+ <span>The app runs in your browser, and this site loads nothing from other servers.</span>
 </div></footer>
 
 <script>
@@ -145,7 +145,7 @@ const P=[
  {id:'claude',name:'Claude Code',
   cmd:'uv tool install comparetext && claude plugin marketplace add ayu-works/comparetext && claude plugin install comparetext@comparetext',
   prompt:'Set up comparetext for me. Run `uv tool install comparetext` (use `pipx install comparetext` if uv is missing), then `claude plugin marketplace add ayu-works/comparetext` and `claude plugin install comparetext@comparetext`. Tell me when it is done and that I need to restart Claude Code.',
-  then:['Restart Claude Code.','Ask Claude to edit a document, for example "tighten the intro of README.md".','The comparison opens in your browser. Click <b>Approve</b>, or add notes and click <b>Request changes</b>. Claude only saves after you approve.'],
+  then:['Restart Claude Code.','Ask Claude to edit a document, for example "tighten the intro of README.md".','The comparison opens in your browser. Click <b>Approve</b>, or add notes and click <b>Request changes</b>. Claude saves the file only after you approve.'],
   remove:'claude plugin uninstall comparetext@comparetext && claude plugin marketplace remove comparetext && uv tool uninstall comparetext'},
  {id:'codex',name:'Codex',
   cmd:'uv tool install comparetext && mkdir -p ~/.agents/skills/review-edit && curl -fsSL '+SKILL+' -o ~/.agents/skills/review-edit/SKILL.md',
@@ -166,7 +166,7 @@ $('panels').innerHTML=P.map((p,i)=>`<div role="tabpanel" id="p-${p.id}" aria-lab
   <h3>Paste this in your terminal <span>macOS and Linux</span></h3>
   ${block(p.name+' setup command',p.cmd)}
   ${p.usage?`<h3 style="margin-top:18px">Then compare two files</h3>${block('example command',p.usage)}`:''}
-  ${p.prompt?`<h3 style="margin-top:18px">Or paste this into ${esc(p.name)} <span>it runs the steps for you</span></h3>${block(p.name+' prompt',p.prompt,'prompt')}`:''}
+  ${p.prompt?`<h3 style="margin-top:18px">Or paste this into ${esc(p.name)} <span>the agent runs the commands itself</span></h3>${block(p.name+' prompt',p.prompt,'prompt')}`:''}
  </div><div>
   <h3>What happens next</h3>
   <ol class="then">${p.then.map(t=>`<li>${t}</li>`).join('')}</ol>
