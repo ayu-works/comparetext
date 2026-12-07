@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="comparetext {{VERSION}}">
+<title>comparetext</title>
+<style>
+{{STYLE}}
+</style></head><body>
+<header id="hd">
+ <h1>comparetext</h1>
+ <span id="names" class="names"></span>
+ <span id="counts" class="stat"></span>
+ <label class="sw"><input type="checkbox" id="only" role="switch"><span class="track"><span class="knob"></span></span>Show changes only</label>
+ <span class="grp"><button id="prev" title="Previous change (k)">↑ Prev</button><button id="next" title="Next change (j)">↓ Next</button><span class="stat" id="pos"></span></span>
+ <span class="grp"><button id="bDocx">Word (.docx)</button><button id="bHtml">Save page with notes (.html)</button></span>
+ <span id="nst" class="nst"></span>
+</header>
+<section class="reply" id="reply" hidden>
+ <div class="rq"><b>Claude is waiting for your answer.</b> Add notes on any row, or an overall note here, then answer.</div>
+ <textarea id="rcom" rows="2" placeholder="Overall note for Claude (optional)" aria-label="Overall note for Claude"></textarea>
+ <span class="grp"><button id="rOk" class="pri">Approve</button><button id="rNo">Request changes</button></span>
+ <span id="rst" class="rst" role="status"></span>
+</section>
+<section class="up" id="up">
+ <label class="slot" id="slotA"><input type="file" id="fileA" accept=".md,.markdown,.txt,.docx"><span class="tag">Old / Document A</span><span class="fn" id="fnA">Drop a file here or click to choose (.md, .txt, .docx)</span></label>
+ <label class="slot" id="slotB"><input type="file" id="fileB" accept=".md,.markdown,.txt,.docx"><span class="tag">New / Document B</span><span class="fn" id="fnB">Drop a file here or click to choose (.md, .txt, .docx)</span></label>
+ <div class="side"><button id="swap" title="Swap A and B">⇄ Swap</button><span class="stat"><kbd>j</kbd> <kbd>k</kbd> next / prev</span></div>
+ <div class="msg" id="msg" role="status"></div>
+</section>
+<div class="wrap">
+ <div class="empty" id="empty">
+  <p>Upload two documents to compare them line by line. Drop both files on either slot to fill A and B at once.</p>
+  <p><button id="example" type="button">Try an example</button></p>
+  <p class="priv">Everything runs in this page. Nothing is uploaded.</p>
+ </div>
+ <table id="tbl" hidden><colgroup><col class="cl"><col><col class="cl"><col><col class="cn"><col class="cp"></colgroup>
+ <thead><tr><th># old</th><th id="thA">Document A</th><th># new</th><th id="thB">Document B</th><th>My notes</th><th>Priority</th></tr></thead>
+ <tbody id="tb"></tbody></table>
+</div>
+<footer class="ft">
+ <label class="chk"><input type="checkbox" id="remember"> Reopen the last comparison next time (stored in this browser)</label>
+ <button id="clear" type="button">Clear saved notes</button>
+ <span class="stat">comparetext {{VERSION}} · runs offline · Apache-2.0</span>
+</footer>
+<!-- Bundled libraries, loaded only when needed: {{LIB_INFO}}. Licences: see NOTICE. -->
+<script type="text/plain" id="lib-mammoth">{{LIB_MAMMOTH}}</script>
+<script type="text/plain" id="lib-docx">{{LIB_DOCX}}</script>
+<script type="application/json" id="examples">{{EXAMPLES}}</script>
+<script type="application/json" id="emb"></script>
+<script>
+{{DIFF_JS}}
+</script>
+<script>
+{{APP_JS}}
+</script></body></html>

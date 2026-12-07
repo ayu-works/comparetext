@@ -1,0 +1,18 @@
+{
+  "name": "comparetext",
+  "version": "0.1.0",
+  "description": "Show a side-by-side comparison of a document before Claude changes it, and wait for your yes. Uses the comparetext command, which runs offline.",
+  "author": {
+    "name": "Ayush Mayank"
+  },
+  "homepage": "https://github.com/ayu-works/comparetext",
+  "repository": "https://github.com/ayu-works/comparetext",
+  "license": "Apache-2.0",
+  "keywords": [
+    "documents",
+    "diff",
+    "review",
+    "docx",
+    "markdown"
+  ]
+}

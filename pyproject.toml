@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "comparetext"
+dynamic = ["version"]
+description = "See an AI edit before you accept it: two versions of a document side by side, changes marked. Runs offline."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "web/vendor/LICENSE.*"]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["diff", "compare", "documents", "docx", "markdown", "review", "ai-agents", "claude-code"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: End Users/Desktop",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Text Processing",
+  "Topic :: Utilities",
+]
+
+[project.scripts]
+comparetext = "comparetext.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/ayu-works/comparetext"
+Demo = "https://ayu-works.github.io/comparetext/"
+Issues = "https://github.com/ayu-works/comparetext/issues"
+Changelog = "https://github.com/ayu-works/comparetext/blob/main/CHANGELOG.md"
+
+[tool.hatch.version]
+path = "src/comparetext/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/comparetext"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "web", "scripts", "examples", "tests", "README.md", "LICENSE", "NOTICE", "CHANGELOG.md"]

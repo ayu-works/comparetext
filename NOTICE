@@ -1,0 +1,25 @@
+comparetext
+Copyright 2026 The comparetext authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The compare page (src/comparetext/page.html) bundles the following third-party
+software, unchanged, so that it works offline. Their licence texts are in
+web/vendor/.
+
+mammoth 1.13.0 (web/vendor/mammoth.browser.min.js)
+  Reads .docx files. Copyright (c) 2013, Michael Williamson.
+  BSD 2-Clause licence: web/vendor/LICENSE.mammoth
+  Its browser build includes these packages, each under its own licence as
+  declared in its package metadata: jszip (MIT, used under its MIT option),
+  pako (MIT and Zlib), lop (BSD-2-Clause), underscore (MIT), @xmldom/xmldom (MIT),
+  bluebird (MIT), buffer (MIT), base64-js (MIT), ieee754 (BSD-3-Clause),
+  inherits (ISC), readable-stream (MIT), xmlbuilder (MIT),
+  dingbat-to-unicode (BSD-2-Clause).
+
+docx 9.16.0 (web/vendor/docx.umd.js)
+  Writes the Word export. Copyright (c) 2016 Dolan.
+  MIT licence: web/vendor/LICENSE.docx
+  Its build includes fflate (MIT), nanoid (MIT) and oxc runtime helpers (MIT).
+
+The diff and display code in web/ was written for this project.

@@ -1,0 +1,14 @@
+{
+  "name": "comparetext",
+  "description": "comparetext: see an AI edit before you accept it.",
+  "owner": {
+    "name": "Ayush Mayank"
+  },
+  "plugins": [
+    {
+      "name": "comparetext",
+      "source": "./plugin",
+      "description": "Show a side-by-side comparison of a document before Claude changes it, and wait for your yes."
+    }
+  ]
+}
