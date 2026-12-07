@@ -24,10 +24,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - name: Build the demo page
-        run: |
-          python scripts/build_page.py --out site/index.html
-          cp examples/contract-v1.docx examples/contract-v2.docx site/
+      - name: Build the site (landing page + app)
+        run: python scripts/build_site.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

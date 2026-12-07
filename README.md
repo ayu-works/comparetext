@@ -48,6 +48,18 @@ From then on, before Claude changes a document (a README, docs, notes, a policy,
 
 To ask for changes, type notes on the rows you want changed (and an overall note if you like), then click **Request changes**. Claude reads your notes straight from the page, revises, and shows you the next version. Nothing to download or paste.
 
+## Use it with Codex
+
+Codex reads skills from `~/.agents/skills/`. Install the command and the same skill in one go (macOS and Linux):
+
+```bash
+uv tool install comparetext && mkdir -p ~/.agents/skills/review-edit && curl -fsSL https://raw.githubusercontent.com/ayu-works/comparetext/main/plugin/skills/review-edit/SKILL.md -o ~/.agents/skills/review-edit/SKILL.md
+```
+
+Restart Codex. It then shows you a comparison before changing a document, the same way.
+
+## Other agents
+
 Other agents can do the same: run `comparetext ORIGINAL PROPOSED --wait`, or pipe the proposed text in with `comparetext ORIGINAL - --wait`. The command waits for the click, then prints the decision and the notes as plain text and stops (exit code 0; 3 if nobody answered within `--timeout` minutes, default 30). Without `--wait`, it only opens the page.
 
 ## Privacy
