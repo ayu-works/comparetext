@@ -11,7 +11,7 @@
    PICTURE the real compare tool running live with a sample contract (a small before/after on phones)
    COLOUR white ground, ink #1b1d21, the tool's navy #1f3864, insert green #0b6e2e, delete red #b42318
    TYPE system UI sans throughout (no web fonts: the site makes no outside requests), mono for commands
-   LAYOUT laptop: title row, wide live demo, one call to action; step 2 replaces nothing, it opens below with tabs. Phone: title, button, before/after, then tabs */
+   LAYOUT laptop: title row, wide live demo, one call to action; step 2 opens below: one line with an agent picker and Copy. Phone: title, button, before/after, then the line */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#121416);--ink:light-dark(#1b1d21,#e9eaec);--mute:light-dark(#5c6068,#a3a7ae);
 --rule:light-dark(#e2e4e8,#2a2e34);--panel:light-dark(#f5f6f8,#1a1d21);--navy:light-dark(#1f3864,#9db4e6);
@@ -49,35 +49,28 @@ h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05;letter-spacing:-.025em;marg
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:22px 0 8px}
 .top-cta{margin:0 0 24px}
 button,.btn{font:inherit;font-weight:600;font-size:16px;min-height:46px;padding:0 20px;border-radius:10px;border:1px solid var(--navy);background:var(--navy);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
-button:focus-visible,.btn:focus-visible,[role=tab]:focus-visible{outline:2px solid var(--ins);outline-offset:2px}
+button:focus-visible,.btn:focus-visible{outline:2px solid var(--ins);outline-offset:2px}
 .small{font-size:14px;color:var(--mute)}
 section.get{margin:44px 0 0;padding:32px 0 8px;border-top:1px solid var(--rule)}
+#t2:focus{outline:none}
 h2{font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.02em;margin:0 0 6px}
 .get>.wrap>p{margin:0 0 20px;color:var(--mute);max-width:64ch}
-[role=tablist]{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--rule);margin-bottom:22px}
-[role=tab]{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:0 18px;border:1px solid transparent;border-bottom:0;border-radius:10px 10px 0 0;background:none;color:var(--mute);cursor:pointer;margin-bottom:-1px}
-[role=tab][aria-selected=true]{color:var(--ink);border-color:var(--rule);background:var(--bg)}
-.panel{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px 40px;align-items:start}
-.panel h3{font-size:17px;margin:0 0 8px;display:flex;gap:10px;align-items:baseline}
-.panel h3 span{font-size:13px;font-weight:500;color:var(--mute)}
-.cmd{position:relative;background:var(--code);color:var(--codeink);border-radius:10px;padding:16px 16px 16px 16px;margin:0 0 10px}
-.cmd pre{margin:0;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding-right:84px}
-.cmd pre .p{color:#7f8794;user-select:none}
-.cmd button.copy{position:absolute;top:10px;right:10px;min-height:34px;font-size:14px;padding:0 12px;border-radius:8px;background:#2b303a;border-color:#3a404c;color:#fff}
-.cmd button.copy.ok{background:var(--ins);border-color:var(--ins)}
-.prompt{background:var(--panel);color:var(--ink);border:1px solid var(--rule)}
-.prompt pre{font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-.prompt button.copy{background:var(--bg);color:var(--ink);border-color:var(--rule)}
-ol.then{margin:0;padding-left:20px}
-ol.then li{margin:0 0 8px}
-.note{font-size:14px;color:var(--mute);margin:10px 0 0}
-.note code,.panel p code{font:13.5px ui-monospace,Menlo,Consolas,monospace;background:var(--panel);border:1px solid var(--rule);border-radius:5px;padding:0 4px;overflow-wrap:anywhere}
-details{margin-top:16px;font-size:14.5px}
-summary{cursor:pointer;color:var(--mute)}
+.one{display:flex;align-items:stretch;border:1px solid var(--rule);border-radius:12px;background:var(--panel);max-width:980px;overflow:hidden}
+.pick{display:flex;gap:4px;padding:6px;border-right:1px solid var(--rule);flex:none}
+.pick button{min-height:40px;padding:0 14px;font-size:15px;font-weight:600;border-radius:8px;border:1px solid transparent;background:none;color:var(--mute)}
+.pick button[aria-checked=true]{background:var(--bg);color:var(--ink);border-color:var(--rule)}
+.sym{font:600 13px ui-monospace,Menlo,Consolas,monospace}
+.line{display:flex;align-items:center;gap:10px;flex:1;padding:6px 6px 6px 16px;min-width:0}
+.line code{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:14.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.line .copy{flex:none;min-height:40px;font-size:15px;padding:0 16px}
+.line .copy.ok{background:var(--ins);border-color:var(--ins)}
+.hint{margin:10px 0 0;font-size:15px}
+.hint code{font:14px ui-monospace,Menlo,Consolas,monospace}
+.note{font-size:14px;color:var(--mute);margin:22px 0 0}
+.note code{font:13.5px ui-monospace,Menlo,Consolas,monospace;background:var(--panel);border:1px solid var(--rule);border-radius:5px;padding:0 4px;overflow-wrap:anywhere}
 footer{margin:48px 0 0;padding:20px 0 32px;border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px}
-@media(max-width:860px){.panel{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.demo iframe,.demo .bar{display:none}.mini{display:grid}.top nav{gap:12px;font-size:14px}}
+@media(max-width:700px){.one{flex-direction:column}.pick{border-right:0;border-bottom:1px solid var(--rule)}.pick button{flex:1;padding:0 8px}.demo iframe,.demo .bar{display:none}.mini{display:grid}.top nav{gap:12px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -118,15 +111,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px}
 
  <section class="get" id="get" aria-labelledby="t2" hidden>
   <div class="wrap">
-   <h2 id="t2" tabindex="-1">Set it up in your terminal</h2>
-   <p>Pick your agent below and paste its command into your terminal. After you restart the agent, it shows you a comparison and waits for your answer before it changes a document.</p>
-   <div role="tablist" aria-label="Choose your agent">
-    <button role="tab" id="tab-claude" aria-controls="p-claude" aria-selected="true">Claude Code</button>
-    <button role="tab" id="tab-codex" aria-controls="p-codex" aria-selected="false" tabindex="-1">Codex</button>
-    <button role="tab" id="tab-hand" aria-controls="p-hand" aria-selected="false" tabindex="-1">By hand</button>
+   <h2 id="t2" tabindex="-1">Set it up</h2>
+   <p>Pick your agent and paste this into its chat. After you restart the agent, it shows you a comparison and waits for your answer before it changes a document.</p>
+   <div class="one">
+    <div class="pick" role="radiogroup" aria-label="Where you will paste it">
+     <button type="button" role="radio" aria-checked="true" data-k="claude">Claude Code</button>
+     <button type="button" role="radio" aria-checked="false" tabindex="-1" data-k="codex">Codex</button>
+     <button type="button" role="radio" aria-checked="false" tabindex="-1" data-k="term"><span class="sym" aria-hidden="true">&gt;_</span> Terminal</button>
+    </div>
+    <div class="line"><code id="line"></code><button class="copy" id="copy" type="button">Copy</button></div>
    </div>
-   <div id="panels"></div>
-   <p class="note">comparetext needs Python 3.10 or newer. The commands install it with <a href="https://docs.astral.sh/uv/">uv</a>; if you use pipx, replace <code>uv tool install comparetext</code> with <code>pipx install comparetext</code>. On Windows, paste the prompt into your agent instead of using the terminal command.</p>
+   <p class="hint" id="hint"></p>
+   <p class="note">Requirements: Python 3.10 or newer and <a href="https://docs.astral.sh/uv/">uv</a>. If you use pipx instead, replace <code>uv tool install</code> with <code>pipx install</code>. To remove comparetext, see the <a href="https://github.com/ayu-works/comparetext#readme">README</a>.</p>
   </div>
  </section>
 </main>
@@ -141,41 +137,23 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px}
 <script>
 {
 const SKILL='https://raw.githubusercontent.com/ayu-works/comparetext/main/plugin/skills/review-edit/SKILL.md';
-const P=[
- {id:'claude',name:'Claude Code',
-  cmd:'uv tool install comparetext && claude plugin marketplace add ayu-works/comparetext && claude plugin install comparetext@comparetext',
-  prompt:'Set up comparetext for me. Run `uv tool install comparetext` (use `pipx install comparetext` if uv is missing), then `claude plugin marketplace add ayu-works/comparetext` and `claude plugin install comparetext@comparetext`. Tell me when it is done and that I need to restart Claude Code.',
-  then:['Restart Claude Code.','Ask Claude to edit a document, for example "tighten the intro of README.md".','The comparison opens in your browser. Click <b>Approve</b>, or add notes and click <b>Request changes</b>. Claude saves the file only after you approve.'],
-  remove:'claude plugin uninstall comparetext@comparetext && claude plugin marketplace remove comparetext && uv tool uninstall comparetext'},
- {id:'codex',name:'Codex',
-  cmd:'uv tool install comparetext && mkdir -p ~/.agents/skills/review-edit && curl -fsSL '+SKILL+' -o ~/.agents/skills/review-edit/SKILL.md',
-  prompt:'Set up comparetext for me. Run `uv tool install comparetext` (use `pipx install comparetext` if uv is missing). Then download '+SKILL+' and save it as ~/.agents/skills/review-edit/SKILL.md. Tell me when it is done and that I need to restart Codex.',
-  then:['Restart Codex. The skill shows up as <code>$review-edit</code>.','Ask Codex to edit a document.','The comparison opens in your browser. Approve it, or say what to change.'],
-  remove:'rm -rf ~/.agents/skills/review-edit && uv tool uninstall comparetext'},
- {id:'hand',name:'By hand',
-  cmd:'uv tool install comparetext',
-  usage:'comparetext old.docx new.docx',
-  then:['Run <code>comparetext OLD NEW</code> with two .md, .txt or .docx files.','The comparison opens in your browser. Add notes, then export to Word or save the page with your notes.','Run <code>comparetext</code> on its own for an empty page you can drop files on.'],
-  remove:'uv tool uninstall comparetext'}
-];
+const L={
+ claude:{text:'Install comparetext: run `uv tool install comparetext`, then `claude plugin marketplace add ayu-works/comparetext` and `claude plugin install comparetext@comparetext`.',
+  hint:'Paste this into Claude Code. When it finishes, restart Claude Code.'},
+ codex:{text:'Install comparetext: run `uv tool install comparetext`, then save '+SKILL+' as ~/.agents/skills/review-edit/SKILL.md.',
+  hint:'Paste this into Codex. When it finishes, restart Codex.'},
+ term:{text:'uv tool install comparetext',
+  hint:'Run this in your terminal, then compare two files with <code>comparetext old.docx new.docx</code>.'}
+};
 const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const block=(label,text,cls='')=>`<div class="cmd ${cls}"><pre>${cls?'':'<span class="p">$ </span>'}${esc(text)}</pre><button class="copy" type="button" data-copy="${esc(text)}" aria-label="Copy ${esc(label)}">Copy</button></div>`;
-$('panels').innerHTML=P.map((p,i)=>`<div role="tabpanel" id="p-${p.id}" aria-labelledby="tab-${p.id}" ${i?'hidden':''}>
- <div class="panel"><div>
-  <h3>Paste this in your terminal <span>macOS and Linux</span></h3>
-  ${block(p.name+' setup command',p.cmd)}
-  ${p.usage?`<h3 style="margin-top:18px">Then compare two files</h3>${block('example command',p.usage)}`:''}
-  ${p.prompt?`<h3 style="margin-top:18px">Or paste this into ${esc(p.name)} <span>the agent runs the commands itself</span></h3>${block(p.name+' prompt',p.prompt,'prompt')}`:''}
- </div><div>
-  <h3>What happens next</h3>
-  <ol class="then">${p.then.map(t=>`<li>${t}</li>`).join('')}</ol>
-  <details><summary>How to remove it</summary>${block('remove command',p.remove)}</details>
- </div></div></div>`).join('');
-
-const tabs=[...document.querySelectorAll('[role=tab]')];
-function pick(t,focus){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$(x.getAttribute('aria-controls')).hidden=!on});if(focus)t.focus();}
-tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(t));t.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();pick(tabs[(i+d+tabs.length)%tabs.length],true)}})});
+const opts=[...document.querySelectorAll('.pick button')];
+function pick(b,focus){
+ opts.forEach(o=>{const on=o===b;o.setAttribute('aria-checked',on);o.tabIndex=on?0:-1});
+ const v=L[b.dataset.k];$('line').textContent=v.text;$('line').title=v.text;$('hint').innerHTML=v.hint;
+ if(focus)b.focus();
+}
+opts.forEach((b,i)=>{b.addEventListener('click',()=>pick(b));b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0;if(d){e.preventDefault();pick(opts[(i+d+opts.length)%opts.length],true)}})});
+pick(opts[0]);
 
 function open(scroll){
  $('get').hidden=false;document.querySelectorAll('.go').forEach(b=>b.setAttribute('aria-expanded','true'));
@@ -183,15 +161,15 @@ function open(scroll){
  if(scroll){$('get').scrollIntoView();$('t2').focus({preventScroll:true});}
 }
 document.querySelectorAll('.go').forEach(b=>b.addEventListener('click',()=>{open(true);history.replaceState(null,'','#get')}));
-if(location.hash==='#get'||location.hash==='#codex'||location.hash==='#claude'){open(false);if(location.hash==='#codex')pick($('tab-codex'));}
+const h=location.hash.slice(1);
+if(['get','claude','codex','terminal'].includes(h)){open(false);if(h==='codex')pick(opts[1]);if(h==='terminal')pick(opts[2]);}
 
-document.addEventListener('click',async e=>{
- const b=e.target.closest('button.copy');if(!b)return;
- const text=b.dataset.copy;let ok=false;
+$('copy').addEventListener('click',async()=>{
+ const b=$('copy'),text=$('line').textContent;let ok=false;
  try{await navigator.clipboard.writeText(text);ok=true}catch(x){
-  const r=document.createRange();r.selectNodeContents(b.previousElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r);
+  const r=document.createRange();r.selectNodeContents($('line'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);
  }
- b.textContent=ok?'Copied':'Press ⌘C';b.classList.toggle('ok',ok);
+ b.textContent=ok?'Copied':'Press Ctrl+C';b.classList.toggle('ok',ok);
  setTimeout(()=>{b.textContent='Copy';b.classList.remove('ok')},1800);
 });
 }
