@@ -12,7 +12,7 @@ comparetext shows two versions of a document side by side and marks every change
 uv tool install comparetext      # or: pipx install comparetext   or: pip install comparetext
 ```
 
-Needs Python 3.9 or newer. No other dependencies.
+Needs Python 3.10 or newer. No other dependencies.
 
 ## Use it by hand
 

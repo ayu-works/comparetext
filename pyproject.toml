@@ -9,7 +9,7 @@ description = "See an AI edit before you accept it: two versions of a document s
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE", "web/vendor/LICENSE.*"]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = []
 keywords = ["diff", "compare", "documents", "docx", "markdown", "review", "ai-agents", "claude-code"]
 classifiers = [

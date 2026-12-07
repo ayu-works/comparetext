@@ -187,10 +187,12 @@ class TestWait(TempDirTest):
                     result["code"] = cli.main([str(old), str(new), "--wait", *extra])
             t = threading.Thread(target=go)
             t.start()
-            for _ in range(200):
+            for _ in range(750):  # up to 15 s
                 if "http://" in out.getvalue():
                     break
                 time.sleep(0.02)
+        if "http://" not in out.getvalue():
+            self.fail("--wait did not print its address within 15 s")
         url = out.getvalue().split()[0]
         return url, out, result, t
 
@@ -207,7 +209,7 @@ class TestWait(TempDirTest):
 
     def test_page_served_and_answer_printed(self):
         import urllib.request
-        url, out, result, t = self.start()
+        url, out, result, t = self.start("--timeout", "1")  # never hang CI for long
         self.assertRegex(url, r"^http://127\.0\.0\.1:\d+/[\w-]{20,}/$")
         with urllib.request.urlopen(url, timeout=5) as r:
             html = r.read().decode()

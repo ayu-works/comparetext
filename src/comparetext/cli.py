@@ -177,6 +177,13 @@ class ReplyServer(http.server.ThreadingHTTPServer):
         self.answered = threading.Event()
         super().__init__(("127.0.0.1", 0), _ReplyHandler)
 
+    def server_bind(self):
+        # HTTPServer.server_bind looks up the machine's network name (socket.getfqdn),
+        # which can take many seconds on some Macs. We only ever serve 127.0.0.1.
+        import socketserver
+        socketserver.TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
+
     @property
     def url(self) -> str:
         return f"http://127.0.0.1:{self.server_address[1]}/{self.token}/"

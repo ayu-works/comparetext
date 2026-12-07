@@ -16,3 +16,4 @@ First public version, based on a compare page first built for personal use.
 - Excel export removed (its library was unmaintained and had security advisories).
 - Updated libraries: mammoth 1.13.0, docx 9.16.0.
 - A notice appears when documents are too different for a precise comparison.
+- Needs Python 3.10 or newer.
